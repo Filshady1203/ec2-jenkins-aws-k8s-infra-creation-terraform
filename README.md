@@ -27,12 +27,12 @@ terraform init
 
 ## Step 1: Plan Resources
 ```
-terraform plan -var-file="vars/dev-west-2.tfvars"
+terraform plan -var-file="vars/dev-east-2.tfvars"
 ```
 
 ## Step 2: Apply Resources
 ```
-terraform apply -var-file="vars/dev-west-2.tfvars"
+terraform apply -var-file="vars/dev-east-2.tfvars"
 ```
 
 ## Step 3: Commands to get the Jenkins admin password via command line
@@ -65,12 +65,12 @@ docker system prune
 docker image rm imagename  
 
 #To Create EKS cluster
-eksctl create cluster --name kubernetes-cluster --version 1.36 --region us-west-2 --nodegroup-name linux-nodes --node-type t2.xlarge --nodes 2 
+eksctl create cluster --name kubernetes-cluster --version 1.36 --region us-east-2 --nodegroup-name linux-nodes --node-type t2.xlarge --nodes 2 
 
 #To Delete EKS cluster
-eksctl delete cluster --region=us-west-2 --name=kubernetes-cluster #delete eks cluster
+eksctl delete cluster --region=us-east-2 --name=kubernetes-cluster #delete eks cluster
 ```
 
 ## Step 4: Cleanup Terraform Resources
 ```
-terraform destroy -var-file="vars/dev-west-2.tfvars"
+terraform destroy -var-file="vars/dev-us-east-2.tfvars"
